@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo"><i data-lucide="calendar-days" aria-hidden="true"></i>CampusConnect</div>
+
+        <nav>
+            <span id="studentWelcome"><i data-lucide="layout-dashboard" aria-hidden="true"></i> Student Dashboard</span>
+            <a href="#" id="logoutBtn"><i data-lucide="log-out" aria-hidden="true"></i> Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Dashboard Heading -->
+        <section class="dashboard-heading">
+            <p class="tagline">STUDENT PORTAL</p>
+            <h1>Welcome to CampusConnect</h1>
+            <p>Discover events, manage registrations and track your participation.</p>
+            <div class="welcome-art" aria-hidden="true">
+                <i data-lucide="sparkles"></i>
+                <span>Find your next campus moment</span>
+            </div>
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--indigo"><i data-lucide="calendar-days" aria-hidden="true"></i></span>
+                <h3>Available Events</h3>
+                <p id="availableEventsCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--blue"><i data-lucide="users-round" aria-hidden="true"></i></span>
+                <h3>My Registrations</h3>
+                <p id="myRegistrationsCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--teal"><i data-lucide="award" aria-hidden="true"></i></span>
+                <h3>Certificates</h3>
+                <p id="myCertificatesCount">0</p>
+            </div>
+
+        </section>
+
+        <!-- Available Events -->
+        <section class="dashboard-section">
+            <h2><i data-lucide="calendar-days" aria-hidden="true"></i> Available Events</h2>
+
+            <div id="eventsContainer" class="events-grid">
+                <p>Loading events...</p>
+            </div>
+        </section>
+
+        <!-- My Registrations -->
+        <section class="dashboard-section">
+            <h2><i data-lucide="ticket-check" aria-hidden="true"></i> My Registrations</h2>
+
+            <div id="registrationsContainer">
+                <p>Loading registrations...</p>
+            </div>
+        </section>
+
+        <!-- My Attendance -->
+        <section class="dashboard-section">
+            <h2><i data-lucide="clipboard-check" aria-hidden="true"></i> My Attendance</h2>
+
+            <div id="attendanceContainer">
+                <p>Loading attendance...</p>
+            </div>
+        </section>
+
+        <!-- My Certificates -->
+        
+
+    </main>
+
+    <!-- JavaScript must load after the HTML elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/student-dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordinator Dashboard | CampusConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo"><i data-lucide="calendar-days" aria-hidden="true"></i>CampusConnect</div>
+
+        <nav>
+            <span><i data-lucide="layout-dashboard" aria-hidden="true"></i> Coordinator Dashboard</span>
+            <a href="#" id="logoutBtn"><i data-lucide="log-out" aria-hidden="true"></i> Logout</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Dashboard Heading -->
+        <section class="dashboard-heading">
+            <p class="tagline">COORDINATOR PORTAL</p>
+            <h1>Manage College Events</h1>
+            <p>Create events, manage registrations and track student participation.</p>
+            <div class="welcome-art" aria-hidden="true">
+                <i data-lucide="sparkles"></i>
+                <span>Your campus, brought together</span>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--indigo"><i data-lucide="calendar-days" aria-hidden="true"></i></span>
+                <h3>My Events</h3>
+                <p id="totalEventsCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--blue"><i data-lucide="users-round" aria-hidden="true"></i></span>
+                <h3>Total Registrations</h3>
+                <p id="totalRegistrationsCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--teal"><i data-lucide="clipboard-check" aria-hidden="true"></i></span>
+                <h3>Attendance Marked</h3>
+                <p id="totalAttendanceCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon stat-icon--amber"><i data-lucide="award" aria-hidden="true"></i></span>
+                <h3>Certificates Issued</h3>
+                <p id="totalCertificatesCount">0</p>
+            </div>
+
+        </section>
+
+        <!-- Create / Edit Event -->
+        <section class="dashboard-section">
+            <div class="registration-card">
+
+                <h2><i data-lucide="calendar-plus" aria-hidden="true"></i> Manage Event</h2>
+                <p>Create a new event or update an existing event.</p>
+
+                <form id="createEventForm">
+
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" required>
+
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="4" required></textarea>
+
+                    <label for="eventDate">Event Date</label>
+                    <input type="date" id="eventDate" required>
+
+                    <label for="eventVenue">Venue</label>
+                    <input type="text" id="eventVenue" required>
+
+                    <label for="eventCapacity">Capacity</label>
+                    <input type="number" id="eventCapacity" min="1" required>
+
+                    <label for="registrationDeadline">Registration Deadline</label>
+                    <input type="date" id="registrationDeadline" required>
+
+                    <button type="submit" class="primary-btn">
+                        <i data-lucide="plus-circle" aria-hidden="true"></i>
+                        Create Event
+                    </button>
+
+                    <p id="eventMessage"></p>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- My Events -->
+        <section class="dashboard-section">
+            <h2><i data-lucide="calendar-days" aria-hidden="true"></i> My Events</h2>
+
+            <div id="myEventsContainer" class="events-grid">
+                <p>Loading your events...</p>
+            </div>
+        </section>
+
+
+        <!-- Event Registration Insights -->
+        <section class="dashboard-section">
+
+            <h2><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i> Event Registration Reports</h2>
+
+            <p>
+                Review registration totals and popularity categories, filter by
+                registration count, or run the stored-procedure report.
+            </p>
+
+            <div class="insight-controls">
+                <div class="insight-filter">
+                    <label for="minimumRegistrations">Minimum registrations</label>
+                    <input
+                        type="number"
+                        id="minimumRegistrations"
+                        min="0"
+                        step="1"
+                        value="0">
+                </div>
+
+                <button type="button" class="primary-btn" id="filterEventInsights">
+                    Apply HAVING Filter
+                </button>
+
+                <button type="button" class="insight-secondary-btn" id="showAllEventInsights">
+                    Show All Events
+                </button>
+
+                <button type="button" class="primary-btn" id="loadRegistrationReport">
+                    Run Event-wise Report
+                </button>
+
+                <button type="button" class="insight-secondary-btn" id="showAboveAverageEvents">
+                    Show Above-Average Events
+                </button>
+            </div>
+
+            <p id="eventInsightsStatus" aria-live="polite"></p>
+            <div id="eventInsights" class="insight-grid">
+                Loading insights...
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/coordinator-dashboard.js"></script>
+
+</body>
+</html>
